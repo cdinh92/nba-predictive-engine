@@ -1,0 +1,240 @@
+{
+  "last_updated": "2026-11-28T07:24:23Z",
+  "season": "2026-27",
+  "target_date": "2026-11-28",
+  "scale_factor": 2.990802244021644,
+  "games_by_date": {
+    "2026-11-28": [
+      {
+        "game_id": "0022600297",
+        "gametime": "2026-11-28T22:00:00Z",
+        "home_team": {
+          "abbr": "WAS",
+          "name": "Wizards",
+          "moneyline": 140
+        },
+        "away_team": {
+          "abbr": "ORL",
+          "name": "Magic",
+          "moneyline": -170
+        },
+        "market_lines": {
+          "sportsbook": "betmgm",
+          "home_spread": 3.5,
+          "home_spread_odds": -110,
+          "away_spread": -3.5,
+          "away_spread_odds": -110,
+          "total_line": 219.5,
+          "over_odds": -110,
+          "under_odds": -110,
+          "home_ml": 140,
+          "away_ml": -170,
+          "odds_fetched_at": "2026-11-28T07:24:23Z"
+        },
+        "prediction": {
+          "model_home_win_prob": 0.574,
+          "vegas_home_implied_prob": 0.398,
+          "edge": 0.176,
+          "pick_abbr": "WAS",
+          "pick_name": "Wizards",
+          "raw_home_margin": 1.65,
+          "calibrated_home_margin": 4.92,
+          "projected_margin": 4.9,
+          "projected_total_points": 221.6,
+          "home_projected_score": 113.3,
+          "away_projected_score": 108.3,
+          "ats_edge": 8.42,
+          "spread_pick_side": "home",
+          "spread_pick_abbr": "WAS",
+          "total_edge": 2.1,
+          "total_pick_side": "over",
+          "confidence_tier": "Low"
+        }
+      },
+      {
+        "game_id": "0022600298",
+        "gametime": "2026-11-28T23:00:00Z",
+        "home_team": {
+          "abbr": "CHA",
+          "name": "Hornets",
+          "moneyline": -235
+        },
+        "away_team": {
+          "abbr": "BKN",
+          "name": "Nets",
+          "moneyline": 195
+        },
+        "market_lines": {
+          "sportsbook": "betmgm",
+          "home_spread": -6.5,
+          "home_spread_odds": -105,
+          "away_spread": 6.5,
+          "away_spread_odds": -115,
+          "total_line": 213.5,
+          "over_odds": -110,
+          "under_odds": -110,
+          "home_ml": -235,
+          "away_ml": 195,
+          "odds_fetched_at": "2026-11-28T07:24:23Z"
+        },
+        "prediction": {
+          "model_home_win_prob": 0.753,
+          "vegas_home_implied_prob": 0.674,
+          "edge": 0.079,
+          "pick_abbr": "CHA",
+          "pick_name": "Hornets",
+          "raw_home_margin": 4.09,
+          "calibrated_home_margin": 12.24,
+          "projected_margin": 12.2,
+          "projected_total_points": 216.6,
+          "home_projected_score": 114.4,
+          "away_projected_score": 102.2,
+          "ats_edge": 5.74,
+          "spread_pick_side": "home",
+          "spread_pick_abbr": "CHA",
+          "total_edge": 3.06,
+          "total_pick_side": "over",
+          "confidence_tier": "High"
+        }
+      },
+      {
+        "game_id": "0022600299",
+        "gametime": "2026-11-29T01:00:00Z",
+        "home_team": {
+          "abbr": "CHI",
+          "name": "Bulls",
+          "moneyline": -145
+        },
+        "away_team": {
+          "abbr": "IND",
+          "name": "Pacers",
+          "moneyline": 120
+        },
+        "market_lines": {
+          "sportsbook": "betmgm",
+          "home_spread": -2.5,
+          "home_spread_odds": -118,
+          "away_spread": 2.5,
+          "away_spread_odds": -102,
+          "total_line": 234.5,
+          "over_odds": -110,
+          "under_odds": -110,
+          "home_ml": -145,
+          "away_ml": 120,
+          "odds_fetched_at": "2026-11-28T07:24:23Z"
+        },
+        "prediction": {
+          "model_home_win_prob": 0.389,
+          "vegas_home_implied_prob": 0.566,
+          "edge": -0.177,
+          "pick_abbr": "IND",
+          "pick_name": "Pacers",
+          "raw_home_margin": -2.19,
+          "calibrated_home_margin": -6.54,
+          "projected_margin": 6.5,
+          "projected_total_points": 237.7,
+          "home_projected_score": 115.6,
+          "away_projected_score": 122.1,
+          "ats_edge": -9.04,
+          "spread_pick_side": "away",
+          "spread_pick_abbr": "IND",
+          "total_edge": 3.2,
+          "total_pick_side": "over",
+          "confidence_tier": "Low"
+        }
+      },
+      {
+        "game_id": "0022600300",
+        "gametime": "2026-11-29T01:00:00Z",
+        "home_team": {
+          "abbr": "MIL",
+          "name": "Bucks",
+          "moneyline": 425
+        },
+        "away_team": {
+          "abbr": "OKC",
+          "name": "Thunder",
+          "moneyline": -600
+        },
+        "market_lines": {
+          "sportsbook": "betmgm",
+          "home_spread": 11.5,
+          "home_spread_odds": -110,
+          "away_spread": -11.5,
+          "away_spread_odds": -110,
+          "total_line": 228.5,
+          "over_odds": -110,
+          "under_odds": -110,
+          "home_ml": 425,
+          "away_ml": -600,
+          "odds_fetched_at": "2026-11-28T07:24:23Z"
+        },
+        "prediction": {
+          "model_home_win_prob": 0.232,
+          "vegas_home_implied_prob": 0.182,
+          "edge": 0.05,
+          "pick_abbr": "OKC",
+          "pick_name": "Thunder",
+          "raw_home_margin": -3.79,
+          "calibrated_home_margin": -11.32,
+          "projected_margin": 11.3,
+          "projected_total_points": 229.8,
+          "home_projected_score": 109.2,
+          "away_projected_score": 120.5,
+          "ats_edge": 0.18,
+          "spread_pick_side": "home",
+          "spread_pick_abbr": "MIL",
+          "total_edge": 1.27,
+          "total_pick_side": "over",
+          "confidence_tier": "High"
+        }
+      },
+      {
+        "game_id": "0022600301",
+        "gametime": "2026-11-29T01:30:00Z",
+        "home_team": {
+          "abbr": "HOU",
+          "name": "Rockets",
+          "moneyline": -600
+        },
+        "away_team": {
+          "abbr": "PHI",
+          "name": "76ers",
+          "moneyline": 425
+        },
+        "market_lines": {
+          "sportsbook": "betmgm",
+          "home_spread": -12.5,
+          "home_spread_odds": -110,
+          "away_spread": 12.5,
+          "away_spread_odds": -110,
+          "total_line": 219.5,
+          "over_odds": -115,
+          "under_odds": -105,
+          "home_ml": -600,
+          "away_ml": 425,
+          "odds_fetched_at": "2026-11-28T07:24:23Z"
+        },
+        "prediction": {
+          "model_home_win_prob": 0.894,
+          "vegas_home_implied_prob": 0.818,
+          "edge": 0.076,
+          "pick_abbr": "HOU",
+          "pick_name": "Rockets",
+          "raw_home_margin": 7.46,
+          "calibrated_home_margin": 22.3,
+          "projected_margin": 22.3,
+          "projected_total_points": 219.8,
+          "home_projected_score": 121.0,
+          "away_projected_score": 98.7,
+          "ats_edge": 9.8,
+          "spread_pick_side": "home",
+          "spread_pick_abbr": "HOU",
+          "total_edge": 0.29,
+          "total_pick_side": "over",
+          "confidence_tier": "High"
+        }
+      }
+    ]
+  }
+}

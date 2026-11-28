@@ -4,9 +4,11 @@ Welcome to the **NBA Predictive Engine**, a data-driven modeling tool designed t
 
 ## 🚀 Pipeline Enhancements (Latest Update)
 
-To continually minimize the margin of error and adapt to the realities of the NBA schedule, the engine recently underwent two major upgrades:
+To continually minimize the margin of error and adapt to the realities of the NBA schedule, the engine recently underwent three major upgrades:
 
 * **Automated Hyperparameter Tuning (Optuna):** Removed hardcoded values in favor of algorithmic optimization. The model now runs exhaustive Optuna studies to find the mathematically optimal parameters (`n_estimators`, `learning_rate`, `max_depth`) that minimize Mean Absolute Error (MAE).
+
+* **Out-of-Sample Variance Calibration:** Applies an empirically derived variance scale factor to raw point-differential predictions so projected spreads match true NBA dispersion rather than compressing toward zero.
 
 * **Advanced Schedule Density Tracking:** The NBA is driven by cumulative fatigue. Beyond standard back-to-back (`is_b2b`) tracking, the engine now calculates an `is_3_in_4` flag, penalizing teams playing their 3rd game in 4 nights to capture deep situational fatigue.
 
@@ -30,7 +32,7 @@ Ensure you have Python 3.8+ installed. It is recommended to use a virtual enviro
 2. Install the required dependencies (ensure `optuna` is included):
 
    ```bash
-   pip install pandas numpy xgboost scikit-learn scipy requests python-dotenv optuna nba_api
+   pip install pandas numpy xgboost scikit-learn scipy requests python-dotenv optuna nba_api matplotlib pillow
    ```
 
 ### Usage
@@ -49,13 +51,18 @@ python src/03_nba_model_training.py
 
 # 4. Generate today's predictions
 python src/07_predict_nba_slate.py
+
+# 5. Render the simple summary table and detailed sportsbook cards
+python src/render_nba_prediction_table.py
 ```
 
-## 🎯 Today's Picks (Nov 18, 2026)
+## 🎯 Today's Picks (Nov 28, 2026)
 
-Here are the optimized model projections for today's slate, incorporating the latest fatigue metrics:
+Here are the optimized model projections for today's slate, grouped by confidence tier and incorporating the latest fatigue and variance-calibration metrics:
 
-![Today's NBA Predictions](predictions/date_2026-11-18/nba_predictions_2026-11-18.png)
+![Today's NBA Simple Predictions](predictions/date_2026-11-28/nba_predictions_2026-11-28_simple.png)
+
+> 📊 **Want full sportsbook spreads & over/under edge breakdowns?** View today's [**Detailed Matchup Cards vs. Betting House Offers**](predictions/date_2026-11-28/nba_predictions_2026-11-28.png) for side-by-side market line comparisons and model edge highlights.
 
 ## 📈 Recent Performance Evaluation (Nov 17, 2026)
 
