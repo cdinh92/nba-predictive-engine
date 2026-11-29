@@ -31,7 +31,7 @@ FULL_NBA_NAMES = {
     'MIA': 'Miami Heat', 'MIL': 'Milwaukee Bucks', 'MIN': 'Minnesota Timberwolves',
     'NOP': 'New Orleans Pelicans', 'NYK': 'New York Knicks', 'OKC': 'Oklahoma City Thunder',
     'ORL': 'Orlando Magic', 'PHI': 'Philadelphia 76ers', 'PHX': 'Phoenix Suns',
-    'POR': 'Portland Trail Blazers', 'SAC': 'Sacramento Kings', 'SAS': 'San Antonio Spurs',
+    'POR': 'Portland Trail Blazers', 'SAC': 'Sacramento Kings', 'SAS': 'Spurs',
     'TOR': 'Toronto Raptors', 'UTA': 'Utah Jazz', 'WAS': 'Washington Wizards',
 }
 
@@ -59,8 +59,10 @@ THEME = {
     'mint_bg': '#ECFDF5',          # Subtle Mint Tile Fill
     'mint_border': '#10B981',      # Crisp Mint Outline
     'mint_text': '#065F46',        # High-Contrast Forest Ink
-    'edge_bg': '#059669',          # Solid Emerald Edge Tag
+    'edge_bg': '#059669',          # Solid Emerald Edge Tag (Qualified Play)
     'edge_text': '#FFFFFF',        # White Edge Tag Text
+    'muted_edge_bg': '#E2E8F0',    # Neutral Slate Edge Tag (Unqualified Lean)
+    'muted_edge_text': '#475569',  # Slate Ink for Unqualified Edge Tag
     'text_primary': '#0F172A',     # Deep Charcoal Ink
     'text_secondary': '#475569',   # Slate Body Text
     'text_muted': '#64748B',       # Muted Metadata Gray
@@ -86,7 +88,7 @@ def split_city_nickname(abbr: str, fallback_full: str = None):
 
 
 # --- DYNAMIC TARGET CONFIGURATION ---
-target_date = '2026-11-28'
+target_date = '2026-11-29'
 predictor_path = os.path.join(SCRIPT_DIR, '07_predict_nba_slate.py')
 
 if os.path.exists(predictor_path):
@@ -254,7 +256,7 @@ def render_simple_table(all_games: list, slate_date: str, scale_factor: float, l
     )
     fig.text(
         0.50, 1.0 - (0.68 / fig_height),
-        f"Variance-Calibrated Projections ({scale_factor:.2f}x)  •  Grouped by Confidence Tier  •  Mountain Time (MT)",
+        f"Calibrated Score Projections ({scale_factor:.2f}x)  •  Grouped by Confidence Tier  •  Mountain Time (MT)",
         ha='center', va='center', fontsize=9.8, color=THEME['text_secondary'],
     )
 
@@ -441,8 +443,13 @@ def format_odds_label(odds_val, has_live_odds: bool):
         return None
 
 
-def draw_market_cell(ax, x, y, w, h, main_text, odds_text, is_pick=False, edge_tag=None):
-    """Draws a modern Bento market tile with Mint Emerald model-edge highlight."""
+def draw_market_cell(ax, x, y, w, h, main_text, odds_text, is_pick=False, is_lean=False, edge_tag=None):
+    """
+    Draws a modern Bento market tile:
+    - is_pick=True  -> Emerald Mint highlight box + solid emerald edge badge (Qualified Play)
+    - is_lean=True  -> Neutral slate tile + muted slate edge badge (Unqualified Model Lean)
+    - Otherwise     -> Clean neutral slate tile
+    """
     bg_color = THEME['mint_bg'] if is_pick else THEME['tile_bg']
     edge_color = THEME['mint_border'] if is_pick else THEME['tile_border']
     lw = 1.6 if is_pick else 0.9
@@ -476,12 +483,14 @@ def draw_market_cell(ax, x, y, w, h, main_text, odds_text, is_pick=False, edge_t
             transform=ax.transAxes, zorder=3,
         )
 
-    if is_pick and edge_tag:
+    if (is_pick or is_lean) and edge_tag:
+        tag_bg = THEME['edge_bg'] if is_pick else THEME['muted_edge_bg']
+        tag_fg = THEME['edge_text'] if is_pick else THEME['muted_edge_text']
         ax.text(
             x + w - 0.012, y + h - 0.014, edge_tag,
             ha='right', va='top',
-            fontsize=6.8, fontweight='bold', color=THEME['edge_text'],
-            bbox=dict(boxstyle='round,pad=0.16', facecolor=THEME['edge_bg'], edgecolor='none'),
+            fontsize=6.8, fontweight='bold', color=tag_fg,
+            bbox=dict(boxstyle='round,pad=0.16', facecolor=tag_bg, edgecolor='none'),
             transform=ax.transAxes, zorder=4,
         )
 
@@ -610,38 +619,47 @@ def draw_custom_matchup_card(ax, game_obj: dict, tipoff_label: str):
 
     ats_edge = p.get('ats_edge')
     tot_edge = p.get('total_edge')
+    ats_qualified = bool(p.get('ats_qualified', False))
+    total_qualified = bool(p.get('total_qualified', False))
+
+    sp_side = p.get('spread_pick_side')
+    tot_side = p.get('total_pick_side')
     sp_tag = f"+{abs(ats_edge):.1f}" if ats_edge is not None else None
     tot_tag = f"+{abs(tot_edge):.1f}" if tot_edge is not None else None
 
-    # 1. Spread Cells
+    # 1. Spread Cells (Green mint only when ats_qualified is True)
     draw_market_cell(
         ax, col_x[0], away_y, col_w, row_h,
         f"{away_spread:+.1f}" if away_spread is not None else "N/A",
         away_sp_odds if away_spread is not None else None,
-        is_pick=(p.get('spread_pick_side') == 'away'),
+        is_pick=(sp_side == 'away' and ats_qualified),
+        is_lean=(sp_side == 'away' and not ats_qualified),
         edge_tag=sp_tag,
     )
     draw_market_cell(
         ax, col_x[0], home_y, col_w, row_h,
         f"{home_spread:+.1f}" if home_spread is not None else "N/A",
         home_sp_odds if home_spread is not None else None,
-        is_pick=(p.get('spread_pick_side') == 'home'),
+        is_pick=(sp_side == 'home' and ats_qualified),
+        is_lean=(sp_side == 'home' and not ats_qualified),
         edge_tag=sp_tag,
     )
 
-    # 2. Total Cells
+    # 2. Total Cells (Green mint only when total_qualified is True)
     draw_market_cell(
         ax, col_x[1], away_y, col_w, row_h,
         f"O {total_line:.1f}" if total_line is not None else "N/A",
         over_odds if total_line is not None else None,
-        is_pick=(p.get('total_pick_side') == 'over'),
+        is_pick=(tot_side == 'over' and total_qualified),
+        is_lean=(tot_side == 'over' and not total_qualified),
         edge_tag=tot_tag,
     )
     draw_market_cell(
         ax, col_x[1], home_y, col_w, row_h,
         f"U {total_line:.1f}" if total_line is not None else "N/A",
         under_odds if total_line is not None else None,
-        is_pick=(p.get('total_pick_side') == 'under'),
+        is_pick=(tot_side == 'under' and total_qualified),
+        is_lean=(tot_side == 'under' and not total_qualified),
         edge_tag=tot_tag,
     )
 
@@ -668,7 +686,7 @@ def render_detailed_cards(all_games: list, slate_date: str, scale_factor: float,
     )
     fig.text(
         0.50, 0.962,
-        f"XGBoost Pure-Stats Score Projections (Variance Scale: {scale_factor:.2f}x)  •  All Tipoffs Mountain Time (MT)",
+        f"Calibrated Score & Market Edge Projections (Scale: {scale_factor:.2f}x)  •  All Tipoffs Mountain Time (MT)",
         ha='center', va='center', fontsize=10.0, fontweight='normal', color=THEME['text_secondary'],
     )
 

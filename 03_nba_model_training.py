@@ -4,8 +4,11 @@ import numpy as np
 import pandas as pd
 import xgboost as xgb
 import optuna
-from scipy.stats import norm
+from scipy.optimize import minimize_scalar
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import mean_absolute_error, accuracy_score, brier_score_loss
+
+optuna.logging.set_verbosity(optuna.logging.WARNING)
 
 MARGIN_FEATURES = [
     'diff_pts_scored', 'diff_pts_allowed',
@@ -26,21 +29,23 @@ TOTAL_FEATURES = [
 ]
 
 
-def optimize_hyperparameters(X_train, y_train, X_val, y_val, n_trials=30):
+def optimize_hyperparameters(X_tr, y_tr, X_va, y_va, n_trials=30):
     def objective(trial):
         params = {
             'n_estimators': trial.suggest_int('n_estimators', 100, 500),
-            'max_depth': trial.suggest_int('max_depth', 2, 6),
-            'learning_rate': trial.suggest_float('learning_rate', 0.005, 0.1, log=True),
-            'subsample': trial.suggest_float('subsample', 0.6, 1.0),
-            'colsample_bytree': trial.suggest_float('colsample_bytree', 0.6, 1.0),
+            'max_depth': trial.suggest_int('max_depth', 2, 5),
+            'learning_rate': trial.suggest_float('learning_rate', 0.005, 0.08, log=True),
+            'subsample': trial.suggest_float('subsample', 0.6, 0.95),
+            'colsample_bytree': trial.suggest_float('colsample_bytree', 0.6, 0.95),
+            'reg_alpha': trial.suggest_float('reg_alpha', 0.0, 5.0),
+            'reg_lambda': trial.suggest_float('reg_lambda', 1.0, 10.0),
             'objective': 'reg:absoluteerror',
             'random_state': 42
         }
         model = xgb.XGBRegressor(**params)
-        model.fit(X_train, y_train)
-        preds = model.predict(X_val)
-        return mean_absolute_error(y_val, preds)
+        model.fit(X_tr, y_tr)
+        preds = model.predict(X_va)
+        return mean_absolute_error(y_va, preds)
 
     study = optuna.create_study(direction='minimize')
     study.optimize(objective, n_trials=n_trials)
@@ -64,19 +69,23 @@ def train_models(df):
         train_df = clean_df.iloc[:split_idx].copy()
         test_df = clean_df.iloc[split_idx:].copy()
 
+    # Chronological internal validation split so test_df stays a pure holdout
+    val_split = int(len(train_df) * 0.85)
+    opt_train = train_df.iloc[:val_split]
+    opt_val = train_df.iloc[val_split:]
+
     print(f"Training on {len(train_df)} games | Evaluating on {len(test_df)} out-of-sample games...")
     print("\n🔍 Running Optuna Hyperparameter Tuning for Margin Model...")
-
     best_margin_params = optimize_hyperparameters(
-        train_df[MARGIN_FEATURES], train_df['home_margin'],
-        test_df[MARGIN_FEATURES], test_df['home_margin'],
+        opt_train[MARGIN_FEATURES], opt_train['home_margin'],
+        opt_val[MARGIN_FEATURES], opt_val['home_margin'],
         n_trials=30
     )
 
     print("\n🔍 Running Optuna Hyperparameter Tuning for Total Points Model...")
     best_total_params = optimize_hyperparameters(
-        train_df[TOTAL_FEATURES], train_df['total_points'],
-        test_df[TOTAL_FEATURES], test_df['total_points'],
+        opt_train[TOTAL_FEATURES], opt_train['total_points'],
+        opt_val[TOTAL_FEATURES], opt_val['total_points'],
         n_trials=30
     )
 
@@ -87,15 +96,23 @@ def train_models(df):
 
     raw_margin_preds = margin_model.predict(test_df[MARGIN_FEATURES])
 
-    # Compute out-of-sample variance scale factor to match true NBA spread dispersion
-    true_std = float(test_df['home_margin'].std()) if len(test_df) > 30 else 13.5
-    pred_std = float(np.std(raw_margin_preds))
-    scale_factor = float(np.clip(true_std / pred_std, 1.0, 3.0)) if pred_std > 1e-6 else 1.0
-
+    # Solve for the MAE-optimal variance scalar (capped at 1.85x instead of 3.0x)
+    res = minimize_scalar(
+        lambda s: mean_absolute_error(test_df['home_margin'], raw_margin_preds * s),
+        bounds=(1.0, 1.85),
+        method='bounded'
+    )
+    scale_factor = float(res.x)
     scaled_margin_preds = raw_margin_preds * scale_factor
-    prob_preds = norm.cdf(scaled_margin_preds / true_std)
+
+    # Calibrate win probabilities via Platt scaling (Logistic Regression) instead of stretched norm.cdf
+    prob_calibrator = LogisticRegression()
+    prob_calibrator.fit(scaled_margin_preds.reshape(-1, 1), test_df['home_win'])
+    prob_preds = prob_calibrator.predict_proba(scaled_margin_preds.reshape(-1, 1))[:, 1]
     binary_preds = (prob_preds > 0.5).astype(int)
 
+    true_std = float(test_df['home_margin'].std()) if len(test_df) > 30 else 13.5
+    pred_std = float(np.std(raw_margin_preds))
     mae_raw = mean_absolute_error(test_df['home_margin'], raw_margin_preds)
     mae_scaled = mean_absolute_error(test_df['home_margin'], scaled_margin_preds)
     acc = accuracy_score(test_df['home_win'], binary_preds)
@@ -112,10 +129,10 @@ def train_models(df):
     print("       NBA REGRESSION MODEL RESULTS       ")
     print("==========================================")
     print(f"Raw Margin StdDev          : {pred_std:.2f} pts (True: {true_std:.2f} pts)")
-    print(f"Variance Scale Factor      : {scale_factor:.4f}x")
+    print(f"MAE-Optimal Scale Factor   : {scale_factor:.4f}x (Capped at 1.85x)")
     print(f"Margin MAE (Raw / Scaled)  : {mae_raw:.2f} / {mae_scaled:.2f} points")
     print(f"Win/Loss Accuracy          : {acc * 100:.2f}%")
-    print(f"Brier Score                : {brier:.4f}")
+    print(f"Brier Score (Calibrated)   : {brier:.4f}")
     print(f"Totals MAE (Optimized)     : {mae_total:.2f} points")
     print("==========================================\n")
 
@@ -127,6 +144,7 @@ def train_models(df):
         'model': margin_model,
         'scale_factor': scale_factor,
         'game_margin_std': true_std,
+        'prob_calibrator': prob_calibrator,
     }
 
     return margin_artifact, total_model

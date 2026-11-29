@@ -224,7 +224,7 @@ if __name__ == '__main__':
     MODEL_DIR = os.path.join(PROJECT_ROOT, 'models')
 
     TARGET_SEASON = '2026-27'
-    TARGET_DATE = '2026-11-28'
+    TARGET_DATE = '2026-11-29'
 
     PREDICTIONS_BASE = os.path.join(PROJECT_ROOT, 'predictions')
     DATE_FOLDER_NAME = f'date_{TARGET_DATE}'
@@ -263,13 +263,16 @@ if __name__ == '__main__':
         margin_model = loaded_margin_artifact['model']
         scale_factor = float(loaded_margin_artifact.get('scale_factor', 1.0))
         STD_DEV = float(loaded_margin_artifact.get('game_margin_std', 13.5))
+        prob_calibrator = loaded_margin_artifact.get('prob_calibrator')
     else:
         margin_model = loaded_margin_artifact
         scale_factor = 1.0
         STD_DEV = 13.5
+        prob_calibrator = None
 
     total_points_model = joblib.load(total_model_path)
-    print(f"Loaded NBA Margin Model | Variance Scale Factor: {scale_factor:.4f}x | Margin StdDev: {STD_DEV:.2f}")
+    cal_label = "Platt Logistic" if prob_calibrator is not None else "Normal CDF"
+    print(f"Loaded NBA Margin Model | Scale: {scale_factor:.4f}x | Prob Calibrator: {cal_label}")
 
     batch_payload = {
         'last_updated': current_time_utc.strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -359,8 +362,13 @@ if __name__ == '__main__':
         raw_home_margin = float(margin_model.predict(margin_matchup_data)[0])
         calibrated_home_margin = raw_home_margin * scale_factor
 
-        stats_home_win_prob = float(norm.cdf(calibrated_home_margin / STD_DEV))
-        model_home_win_prob = (0.80 * stats_home_win_prob) + (0.20 * vegas_implied_prob)
+        # Calibrated Win Probability blended with market implied probability (65/35)
+        if prob_calibrator is not None:
+            stats_home_win_prob = float(prob_calibrator.predict_proba([[calibrated_home_margin]])[0, 1])
+        else:
+            stats_home_win_prob = float(norm.cdf(calibrated_home_margin / STD_DEV))
+
+        model_home_win_prob = (0.65 * stats_home_win_prob) + (0.35 * vegas_implied_prob)
 
         edge = model_home_win_prob - vegas_implied_prob
         pick_abbr = home_team_abbr if model_home_win_prob > 0.5 else away_team_abbr
@@ -373,9 +381,9 @@ if __name__ == '__main__':
         vegas_winner_prob = vegas_implied_prob if vegas_picks_home else (1.0 - vegas_implied_prob)
         projected_margin = round(abs(calibrated_home_margin), 1)
 
-        if same_winner and (model_winner_prob > 0.70) and (vegas_winner_prob >= 0.50):
+        if same_winner and (model_winner_prob > 0.68) and (vegas_winner_prob >= 0.50):
             confidence_tier = 'High'
-        elif same_winner and (0.60 <= model_winner_prob) and (vegas_winner_prob >= 0.50):
+        elif same_winner and (0.58 <= model_winner_prob) and (vegas_winner_prob >= 0.50):
             confidence_tier = 'Moderate'
         else:
             confidence_tier = 'Low'
@@ -384,25 +392,41 @@ if __name__ == '__main__':
         home_projected_score = round((projected_total + calibrated_home_margin) / 2.0, 1)
         away_projected_score = round((projected_total - calibrated_home_margin) / 2.0, 1)
 
-        # ATS & Over/Under Edges vs Sportsbook
+        # Allow High AND Moderate tiers (where model and Vegas agree on the winner)
+        is_aligned_tier = confidence_tier in ('High', 'Moderate')
+
+        # ATS & Over/Under Edges + Qualification Guardrails
         home_spread = mkt.get('home_spread')
         if home_spread is not None:
             vegas_home_margin = -float(home_spread)
             ats_edge = round(calibrated_home_margin - vegas_home_margin, 2)
             spread_pick_side = 'home' if ats_edge > 0 else 'away'
             spread_pick_abbr = home_team_abbr if ats_edge > 0 else away_team_abbr
+            abs_ats_edge = abs(ats_edge)
+            ats_qualified = (
+                is_aligned_tier
+                and (0.3 <= abs_ats_edge <= 6.0)
+                and (abs(edge) <= 0.15)
+            )
         else:
             ats_edge = None
             spread_pick_side = None
             spread_pick_abbr = None
+            ats_qualified = False
 
         total_line = mkt.get('total_line')
         if total_line is not None:
             total_edge = round(projected_total - float(total_line), 2)
             total_pick_side = 'over' if total_edge > 0 else 'under'
+            abs_total_edge = abs(total_edge)
+            total_qualified = (
+                is_aligned_tier
+                and (1.5 <= abs_total_edge <= 18.0)
+            )
         else:
             total_edge = None
             total_pick_side = None
+            total_qualified = False
 
         home_full = get_full_name(home_team_abbr)
         away_full = get_full_name(away_team_abbr)
@@ -441,8 +465,10 @@ if __name__ == '__main__':
                 'ats_edge': ats_edge,
                 'spread_pick_side': spread_pick_side,
                 'spread_pick_abbr': spread_pick_abbr,
+                'ats_qualified': ats_qualified,
                 'total_edge': total_edge,
                 'total_pick_side': total_pick_side,
+                'total_qualified': total_qualified,
                 'confidence_tier': confidence_tier,
             },
         }
@@ -465,13 +491,15 @@ if __name__ == '__main__':
             score_str = f"{away} {p['away_projected_score']:.1f} @ {p['home_projected_score']:.1f} {home}"
             if p['ats_edge'] is not None:
                 picked_sp = mkt_l['home_spread'] if p['spread_pick_side'] == 'home' else mkt_l['away_spread']
-                ats_str = f"{p['spread_pick_abbr']} ({picked_sp:+.1f} / Edge {abs(p['ats_edge']):.1f})"
+                q_ats = "*" if p['ats_qualified'] else ""
+                ats_str = f"{p['spread_pick_abbr']}{q_ats} ({picked_sp:+.1f} / Edge {abs(p['ats_edge']):.1f})"
             else:
                 ats_str = "N/A"
+            q_tot = "*" if p['total_qualified'] else ""
             print(
                 f"  [{g['gametime'][-9:-1] if g['gametime'].endswith('Z') else g['gametime']:<10}] "
-                f"{score_str:<34} | Tot: {p['projected_total_points']:<5.1f} (Line {mkt_l['total_line']}) | "
-                f"ATS: {ats_str:<26} | Tier: {p['confidence_tier']}"
+                f"{score_str:<34} | Tot{q_tot}: {p['projected_total_points']:<5.1f} (Line {mkt_l['total_line']}) | "
+                f"ATS: {ats_str:<27} | Tier: {p['confidence_tier']}"
             )
 
     print('\n=========================================================================================================')
