@@ -55,37 +55,58 @@ python src/07_predict_nba_slate.py
 python src/render_nba_prediction_table.py
 ```
 
-## 🎯 Today's Picks (Nov 29, 2026)
+## 🎯 Tomorrow's Slate & Projections (Nov 30, 2026)
 
-Here are the calibrated model projections for the 10-game November 29 slate, grouped by confidence tier:
+Here is the 7-game Monday, November 30 NBA slate with early market consensus, fatigue flags (`is_b2b`), and calibrated model leans (run `07_predict_nba_slate.py` once morning lines settle to lock in final `ats_qualified` and `total_qualified` triggers):
 
-![Today's NBA Simple Predictions](predictions/date_2026-11-29/nba_predictions_2026-11-29_simple.png)
+![Tomorrow's NBA Simple Predictions](predictions/date_2026-11-30/nba_predictions_2026-11-30_simple.png)
 
-> 📊 **Want full sportsbook spreads & over/under edge breakdowns?** View today's [**Detailed Matchup Cards vs. Betting House Offers**](predictions/date_2026-11-29/nba_predictions_2026-11-29.png) for qualified green-light plays (`Timberwolves -7.5`, `Pistons -4.5`, `Knicks -6.5`, `Jazz +4.5`, and 5 High/Medium Overs).
+| Tier | Matchup (Away @ Home) | Tip-Off (MT) | Fatigue Flag | Early Market Line | Model Lean | Key Edge / Notes |
+| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
+| **High** | **Thunder @ Nets** | 5:30 PM | Rested | OKC -8.5 \| O/U 225.5 | **Thunder** (~81% Win) | Strongest talent gap on the board (`OKC 10-10` vs. `BKN 5-14`). |
+| **High** | **Spurs @ Bucks** | 6:00 PM | **SAS B2B** | Market Pending | **Spurs** (ATS Caution) | `SAS (16-4)` on 2nd night of B2B vs. `MIL (2-18)`; `is_b2b` tempers margin. |
+| **Moderate** | **Nuggets @ Pistons** | 5:00 PM | **Both B2B** | DET -1.5 \| O/U 216.5 | **Pistons -1.5** | Both teams played Nov 29; Detroit holds home-court edge (`52.6%`–`67.6%`). |
+| **Moderate** | **Lakers @ Rockets** | 5:30 PM | **LAL B2B** | HOU -4.5 (Consensus) | **Rockets** | `LAL (16-4)` on road B2B after Memphis; `HOU (15-5)` rested at home. |
+| **Moderate** | **Pelicans @ Kings** | 8:00 PM | **Both B2B** | Market Pending | **Pelicans** | Both teams traveling/playing on zero rest; lean Under on B2B legs. |
+| **Low** | **Wizards @ Hornets** | 5:00 PM | Rested | CHA -2.5 | **Hornets -2.5** | Close coin-flip projection; avoid over-extended spread exposure. |
+| **Low** | **Celtics @ Mavericks** | 6:00 PM | **BOS B2B** | DAL ~-1.5 to +1.5 | **Mavericks** (Fade BOS B2B) | `BOS (12-8)` on road B2B after loss in SA; `DAL (12-7)` 7–3 in last 10. |
 
-## 📈 Recent Performance Evaluation (Nov 28, 2026)
+> 📊 **Want full sportsbook spreads & over/under edge breakdowns?** Run `src/render_nba_prediction_table.py` after tip-off odds finalize to view [**Detailed Matchup Cards vs. Betting House Offers**](predictions/date_2026-11-30/nba_predictions_2026-11-30.png).
 
-On the November 28 NBA slate, the engine's **High-Confidence Over/Under totals went 3–0 (3–2 overall)**, while inflated pre-calibration spread projections (`2.99x` scalar) went **1–4 ATS**, directly motivating today's calibration and edge-guardrail update.
+### Pipeline Notes for Nov 30 Run
+
+* **Heavy Back-to-Back Slate:** Five of tomorrow's seven games involve at least one team on the second night of a back-to-back (`DEN`, `DET`, `LAL`, `BOS`, `SAS`, `NOP`, `SAC`). Ensure `01_nba_data_ingestion.py` and `02_nba_feature_engineering.py` ingest Nov 29 final scores before running `07_predict_nba_slate.py` so `is_b2b` flags update accurately.
+* **Top Qualified Plays to Watch:** Once morning sportsbook lines post for **Spurs @ Bucks** and **Pelicans @ Kings**, **Thunder @ Nets** (`OKC -8.5`) and **Lakers @ Rockets** (resting `HOU` vs. tired `LAL`) project as the cleanest `ats_qualified` candidates.
+
+## 📈 Recent Performance Evaluation (Nov 29, 2026)
+
+On the 10-game November 29 slate, the engine went **3–7 (30.0%)** straight-up. While its lone **High-Confidence** selection hit comfortably, widespread road upsets across the Moderate and Low tiers—plus a league-wide scoring dip—weighed on overall accuracy.
 
 ### Performance Breakdown
 
-* **Straight-Up Winner Record:** 1–4 (20.0%)
-  * **High Confidence:** 1–2 (33.3%)
-  * **Low Confidence:** 0–2 (0.0%)
-* **Against the Spread (ATS):** 1–4 (High Confidence: 1–2; Low Confidence: 0–2)
-* **Over/Under Totals:** 3–2 (60.0% overall | **High Confidence: 3–0 / 100%**)
+* **Straight-Up Winner Record:** 3–7 (30.0%)
+  * **High Confidence:** 1–0 (100.0%)
+  * **Moderate Confidence:** 1–3 (25.0%)
+  * **Low Confidence / Toss-Up:** 1–4 (20.0%)
+* **Over/Under Totals:** 3–7 vs. Model Projections (7 of 10 games finished Under the engine's projected total)
 
 ### Game-by-Game Results
 
-| Tier | Matchup | Market Spread | Model ATS Pick | Actual Result | ATS | Market O/U | Model Total Pick | Actual Total | O/U |
-| :--- | :--- | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: |
-| **High** | 76ers @ Rockets | HOU -12.5 | Rockets -12.5 (`+9.8`) | **Rockets** 131–93 | ✅ | 219.5 | Over 219.5 (`+0.3`) | 224 | ✅ |
-| **High** | Thunder @ Bucks | MIL +11.5 | Bucks +11.5 (`+0.2`) | **Bucks** 119–111 | ✅ | 228.5 | Over 228.5 (`+1.3`) | 230 | ✅ |
-| **High** | Nets @ Hornets | CHA -6.5 | Hornets -6.5 (`+5.7`) | **Nets** 118–116 | ❌ | 213.5 | Over 213.5 (`+3.1`) | 234 | ✅ |
-| **Low** | Magic @ Wizards | WAS +3.5 | Wizards +3.5 (`+8.4`) | **Magic** 116–91 | ❌ | 219.5 | Over 219.5 (`+2.1`) | 207 | ❌ |
-| **Low** | Pacers @ Bulls | IND +2.5 | Pacers +2.5 (`+9.0`) | **Bulls** 108–107 | ❌ | 234.5 | Over 234.5 (`+3.2`) | 215 | ❌ |
+| Tier | Matchup | Model Pick (Proj. Margin) | Actual Result | SU | Proj. Total | Actual Total | O/U vs. Model |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **High** | Timberwolves @ Kings | **Timberwolves** (`+8.3`) | **Timberwolves** 116–98 | ✅ | 238.1 | 214 | Under (`-24.1`) |
+| **Moderate** | Suns @ Jazz | **Suns** (`+2.2`) | **Jazz** 112–105 | ❌ | 235.0 | 217 | Under (`-18.0`) |
+| **Moderate** | Magic @ Pistons | **Pistons** (`+9.3`) | **Magic** 108–101 | ❌ | 213.3 | 209 | Under (`-4.3`) |
+| **Moderate** | Hawks @ Knicks | **Knicks** (`+8.9`) | **Hawks** 132–108 | ❌ | 221.9 | 240 | Over (`+18.1`) |
+| **Moderate** | Pelicans @ Trail Blazers | **Trail Blazers** (`+0.6`) | **Trail Blazers** 112–109 | ✅ | 232.9 | 221 | Under (`-11.9`) |
+| **Low** | Heat @ Cavaliers | **Cavaliers** (`+6.1`) | **Heat** 124–119 | ❌ | 240.8 | 243 | Over (`+2.2`) |
+| **Low** | Lakers @ Grizzlies | **Grizzlies** (`+6.6`) | **Lakers** 103–95 | ❌ | 231.1 | 198 | Under (`-33.1`) |
+| **Low** | Celtics @ Spurs | **Celtics** (`+2.8`) | **Spurs** 126–105 | ❌ | 222.2 | 231 | Over (`+8.8`) |
+| **Low** | Nuggets @ Raptors | **Nuggets** (`+1.0`) | **Raptors** 118–105 | ❌ | 227.9 | 223 | Under (`-4.9`) |
+| **Low** | Clippers @ Warriors | **Warriors** (`+5.8`) | **Warriors** 105–103 | ✅ | 224.5 | 208 | Under (`-16.5`) |
 
 ### Key Takeaways
 
-* **High-Confidence Totals Excelled (3–0):** The totals regressor nailed the Thunder @ Bucks pace within `0.2` points (`229.8` projected vs. `230` actual) and swept all three High-Confidence Overs.
-* **Eliminating Low-Confidence & Over-Extended Spread Traps:** All three ATS losses came from uncalibrated `+5.7` to `+9.0` spread edges or Low-Confidence contrarian flips against Vegas. Adding the `ats_qualified` and `total_qualified` guardrails filters those exact traps out starting with the November 29 slate.
+* **High-Confidence Isolation Worked (1–0):** The engine's only High-Confidence play—**Timberwolves (`+8.3`)**—won by 18 points, validating the stricter top-tier threshold.
+* **Vegas Disagreements Remained Costly (0–3):** In the three Low-Confidence games where the model flipped against Vegas's implied favorite (`Cavaliers` 48.9%, `Grizzlies` 39.8%, `Celtics` 36.1%), Vegas swept **3–0** while the model went **0–3**.
+* **Over-Extended Moderate Margins & Totals Drift:** Projected heavy home favorites in Detroit (`+9.3`) and New York (`+8.9`) both lost outright—reinforcing the `6.0`-point max spread edge guardrail—while 7 of 10 games finished Under model totals.
