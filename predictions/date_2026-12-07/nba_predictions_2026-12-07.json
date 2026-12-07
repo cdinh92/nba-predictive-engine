@@ -1,0 +1,202 @@
+{
+  "last_updated": "2026-12-07T23:20:54Z",
+  "season": "2026-27",
+  "target_date": "2026-12-07",
+  "scale_factor": 1.0000048499784746,
+  "games_by_date": {
+    "2026-12-07": [
+      {
+        "game_id": "0022601212",
+        "gametime": "2026-12-08T00:00:00Z",
+        "home_team": {
+          "abbr": "IND",
+          "name": "Pacers",
+          "moneyline": -165
+        },
+        "away_team": {
+          "abbr": "MIA",
+          "name": "Heat",
+          "moneyline": 140
+        },
+        "market_lines": {
+          "sportsbook": "betmgm",
+          "home_spread": -3.5,
+          "home_spread_odds": -120,
+          "away_spread": 3.5,
+          "away_spread_odds": -108,
+          "total_line": 233.5,
+          "over_odds": -108,
+          "under_odds": -110,
+          "home_ml": -165,
+          "away_ml": 140,
+          "odds_fetched_at": "2026-12-07T23:20:54Z"
+        },
+        "prediction": {
+          "model_home_win_prob": 0.525,
+          "vegas_home_implied_prob": 0.599,
+          "edge": -0.074,
+          "pick_abbr": "IND",
+          "pick_name": "Pacers",
+          "raw_home_margin": 1.09,
+          "calibrated_home_margin": 1.09,
+          "projected_margin": 1.1,
+          "projected_total_points": 237.4,
+          "home_projected_score": 119.2,
+          "away_projected_score": 118.1,
+          "ats_edge": -2.41,
+          "spread_pick_side": "away",
+          "spread_pick_abbr": "MIA",
+          "ats_qualified": false,
+          "total_edge": 3.88,
+          "total_pick_side": "over",
+          "total_qualified": false,
+          "confidence_tier": "Low"
+        }
+      },
+      {
+        "game_id": "0022601213",
+        "gametime": "2026-12-08T00:30:00Z",
+        "home_team": {
+          "abbr": "TOR",
+          "name": "Raptors",
+          "moneyline": -235
+        },
+        "away_team": {
+          "abbr": "CHA",
+          "name": "Hornets",
+          "moneyline": 195
+        },
+        "market_lines": {
+          "sportsbook": "betmgm",
+          "home_spread": -5.5,
+          "home_spread_odds": -118,
+          "away_spread": 5.5,
+          "away_spread_odds": -102,
+          "total_line": 207.5,
+          "over_odds": -105,
+          "under_odds": -112,
+          "home_ml": -235,
+          "away_ml": 195,
+          "odds_fetched_at": "2026-12-07T23:20:54Z"
+        },
+        "prediction": {
+          "model_home_win_prob": 0.619,
+          "vegas_home_implied_prob": 0.674,
+          "edge": -0.055,
+          "pick_abbr": "TOR",
+          "pick_name": "Raptors",
+          "raw_home_margin": 6.91,
+          "calibrated_home_margin": 6.91,
+          "projected_margin": 6.9,
+          "projected_total_points": 216.2,
+          "home_projected_score": 111.5,
+          "away_projected_score": 104.6,
+          "ats_edge": 1.41,
+          "spread_pick_side": "home",
+          "spread_pick_abbr": "TOR",
+          "ats_qualified": true,
+          "total_edge": 8.67,
+          "total_pick_side": "over",
+          "total_qualified": true,
+          "confidence_tier": "Moderate"
+        }
+      },
+      {
+        "game_id": "0022601214",
+        "gametime": "2026-12-08T01:00:00Z",
+        "home_team": {
+          "abbr": "CHI",
+          "name": "Bulls",
+          "moneyline": -135
+        },
+        "away_team": {
+          "abbr": "BKN",
+          "name": "Nets",
+          "moneyline": 110
+        },
+        "market_lines": {
+          "sportsbook": "betmgm",
+          "home_spread": -2.5,
+          "home_spread_odds": -102,
+          "away_spread": 2.5,
+          "away_spread_odds": -115,
+          "total_line": 227.5,
+          "over_odds": -108,
+          "under_odds": -110,
+          "home_ml": -135,
+          "away_ml": 110,
+          "odds_fetched_at": "2026-12-07T23:20:54Z"
+        },
+        "prediction": {
+          "model_home_win_prob": 0.546,
+          "vegas_home_implied_prob": 0.547,
+          "edge": -0.001,
+          "pick_abbr": "CHI",
+          "pick_name": "Bulls",
+          "raw_home_margin": 4.4,
+          "calibrated_home_margin": 4.4,
+          "projected_margin": 4.4,
+          "projected_total_points": 238.4,
+          "home_projected_score": 121.4,
+          "away_projected_score": 117.0,
+          "ats_edge": 1.9,
+          "spread_pick_side": "home",
+          "spread_pick_abbr": "CHI",
+          "ats_qualified": false,
+          "total_edge": 10.95,
+          "total_pick_side": "over",
+          "total_qualified": false,
+          "confidence_tier": "Low"
+        }
+      },
+      {
+        "game_id": "0022601215",
+        "gametime": "2026-12-08T01:00:00Z",
+        "home_team": {
+          "abbr": "NOP",
+          "name": "Pelicans",
+          "moneyline": 125
+        },
+        "away_team": {
+          "abbr": "GSW",
+          "name": "Warriors",
+          "moneyline": -145
+        },
+        "market_lines": {
+          "sportsbook": "betmgm",
+          "home_spread": 2.5,
+          "home_spread_odds": -102,
+          "away_spread": -2.5,
+          "away_spread_odds": -115,
+          "total_line": 234.5,
+          "over_odds": -112,
+          "under_odds": -105,
+          "home_ml": 125,
+          "away_ml": -145,
+          "odds_fetched_at": "2026-12-07T23:20:54Z"
+        },
+        "prediction": {
+          "model_home_win_prob": 0.427,
+          "vegas_home_implied_prob": 0.429,
+          "edge": -0.001,
+          "pick_abbr": "GSW",
+          "pick_name": "Warriors",
+          "raw_home_margin": -2.2,
+          "calibrated_home_margin": -2.2,
+          "projected_margin": 2.2,
+          "projected_total_points": 234.6,
+          "home_projected_score": 116.2,
+          "away_projected_score": 118.4,
+          "ats_edge": 0.3,
+          "spread_pick_side": "home",
+          "spread_pick_abbr": "NOP",
+          "ats_qualified": false,
+          "total_edge": 0.11,
+          "total_pick_side": "over",
+          "total_qualified": false,
+          "confidence_tier": "Low"
+        }
+      }
+    ]
+  }
+}

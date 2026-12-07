@@ -2,36 +2,49 @@
 
 Welcome to the **NBA Predictive Engine**, a data-driven modeling tool designed to project straight-up winners, point spreads, and over/under totals for daily NBA matchups in local Mountain Time (MT).
 
-## 🎯 Today's Featured Pick — Tuesday, Dec 1, 2026 (6:30 PM MT)
+## 🎯 Today's Featured Pick — Monday, Dec 7, 2026 (5:30 PM MST)
 
-### Toronto Raptors @ Houston Rockets — Toyota Center (Houston, TX)
-* **Winner Pick:** **Houston Rockets**
-* **Model Blend:** **58.9%** (vs. **50.0%** Vegas baseline)
-* **Projected Margin & Score:** **Rockets +9.7** (**Rockets 117.4 – Raptors 107.7**)
-* **Projected Total:** **225.1** points
-* **Confidence Tier:** **Medium Confidence** *(highest-conviction pick on the Dec 1 slate)*
+### Charlotte Hornets @ Toronto Raptors — Scotiabank Arena (Toronto, ON)
 
-### Why the Model Likes Houston
-1. **Home-Court Dominance & Roster Core:** Houston protects home court at Toyota Center backed by Alperen Şengün, Kevin Durant, Jabari Smith Jr., and Amen Thompson, giving the Rockets superior halfcourt shot-making and frontcourt physicality.
-2. **Raptors Injury Hit:** Toronto enters without key wings **Kawhi Leonard** (knee) and **RJ Barrett** (hamstring), reducing the Raptors' perimeter creation and secondary scoring against Houston's defensive length.
-3. **Model vs. Fatigue Watch:** While Houston is playing on short turnaround after Monday night's 110–105 win over the Lakers—which warrants watching live spread movement around `-7.5`—our calibrated blend still favors Houston outright with a `+9.7` projected margin.
+* **Winner Pick:** **Toronto Raptors**
+* **Model Blend:** **61.9%** (vs. **67.4%** Vegas implied)
+* **Projected Margin & Score:** **Raptors +6.9** (**Raptors 111.5 – Hornets 104.6**)
+* **Projected Total:** **216.2** points
+* **Confidence Tier:** **Medium Confidence** *(sole Medium-Confidence play on the Dec 7 slate)*
 
-![Today's NBA Simple Predictions](predictions/date_2026-12-01/nba_predictions_2026-12-01_simple.png)
+### Why Toronto Is the Top Pick Today
 
-### Today's Full Slate Overview (Dec 1, 2026 — All Times MT)
+1. **Strongest Model & Market Alignment:** The Raptors are the only Medium-Confidence selection on tonight's board, projecting a `+6.9` home margin (`111.5–104.6`) with a `61.9%` model blend while the remaining three games sit in low-confidence/toss-up territory.
+2. **Charlotte Road & Injury Disadvantage:** Charlotte enters on an eight-game road losing streak with Kon Knueppel ruled out (hamstring) and starting guard Coby White questionable (back), limiting perimeter spacing and secondary shot creation.
+3. **Home Star Core:** Scottie Barnes and Immanuel Quickley give Toronto a steadier halfcourt offensive anchor at Scotiabank Arena than a depleted Hornets backcourt.
 
-| Tier | Matchup (Away @ Home) | Tip-Off (MT) | Model Blend | Winner Pick | Margin | Proj. Score (Home – Away) | Proj. Total |
+![Today's NBA Simple Predictions](predictions/date_2026-12-07/nba_predictions_2026-12-07_simple.png)
+
+### Today's Full Slate Overview (Dec 7, 2026 — All Times MST)
+
+| Tier | Matchup (Away @ Home) | Tip-Off (MST) | Model Blend | Winner Pick | Margin | Proj. Score (Home – Away) | Proj. Total |
 | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
-| **Medium** | **Raptors @ Rockets** | 6:30 PM | **58.9%** | **Rockets** | **+9.7** | 117.4 – 107.7 | 225.1 |
-| **Low / Toss-Up** | **Pacers @ Cavaliers** | 5:00 PM | 53.7% | **Cavaliers** | +5.0 | 117.5 – 112.5 | 230.0 |
-| **Low / Toss-Up** | **Grizzlies @ 76ers** | 5:00 PM | 51.5% | **76ers** | +3.2 | 115.3 – 112.1 | 227.5 |
-| **Low / Toss-Up** | **Hawks @ Heat** | 5:30 PM | 50.2% | **Hawks** | +1.7 | 118.5 – 116.7 | 235.2 |
-| **Low / Toss-Up** | **Knicks @ Bulls** | 6:00 PM | 59.9% | **Knicks** | +6.8 | 113.5 – 120.3 | 233.8 |
-| **Low / Toss-Up** | **Clippers @ Suns** | 7:00 PM | 50.9% | **Suns** | +2.7 | 114.1 – 111.4 | 225.5 |
-| **Low / Toss-Up** | **Jazz @ Warriors** | 8:00 PM | 57.6% | **Warriors** | +8.5 | 120.4 – 111.9 | 232.4 |
-| **Low / Toss-Up** | **Timberwolves @ Trail Blazers** | 9:00 PM | 55.6% | **Timberwolves** | +2.9 | 111.8 – 114.7 | 226.5 |
+| **Medium** | **Hornets @ Raptors** | 5:30 PM | **61.9%** | **Raptors** | **+6.9** | 111.5 – 104.6 | 216.2 |
+| **Low / Toss-Up** | **Heat @ Pacers** | 5:00 PM | 52.5% | **Pacers** | +1.1 | 119.2 – 118.1 | 237.4 |
+| **Low / Toss-Up** | **Nets @ Bulls** | 6:00 PM | 54.6% | **Bulls** | +4.4 | 121.4 – 117.0 | 238.4 |
+| **Low / Toss-Up** | **Warriors @ Pelicans** | 6:00 PM | 57.3% | **Warriors** | +2.2 | 116.2 – 118.4 | 234.6 |
 
-> 📊 **Want full sportsbook spreads & over/under edge breakdowns?** Run `src/render_nba_prediction_table.py` after tip-off odds finalize to view [**Detailed Matchup Cards vs. Betting House Offers**](predictions/date_2026-12-01/nba_predictions_2026-12-01.png).
+> 📊 **Want full sportsbook spreads & over/under edge breakdowns?** Run `src/render_nba_prediction_table.py` after tip-off odds finalize to view [**Detailed Matchup Cards vs. Betting House Offers**](predictions/date_2026-12-07/nba_predictions_2026-12-07.png).
+
+---
+
+## 🎰 Best Parlay Pick & Breakdown (Dec 7, 2026)
+
+### Recommended 3-Leg Moneyline Parlay: **Raptors ML + Bulls ML + Pacers ML**
+
+1. **Toronto Raptors ML (vs. Charlotte Hornets — 5:30 PM MST):**
+   * **Why It's in the Parlay:** Highest-conviction straight-up side on the slate (`61.9%` model blend, `+6.9` margin), backed by home court at Scotiabank Arena, Charlotte's eight-game road skid, and injuries to Knueppel and White.
+2. **Chicago Bulls ML (vs. Brooklyn Nets — 6:00 PM MST):**
+   * **Why It's in the Parlay:** Projected `+4.4` home win (`54.6%` model blend) at United Center, building on Chicago's 137–107 season-series win over Brooklyn and home-court advantage.
+3. **Indiana Pacers ML (vs. Miami Heat — 5:00 PM MST):**
+   * **Why It's in the Parlay:** With **Giannis Antetokounmpo ruled out** (left toe soreness), Miami loses its primary MVP-caliber creator and interior force on the road at Gainbridge Fieldhouse, tilting a tight home toss-up (`+1.1` model margin, `52.5%` blend) toward Indiana.
+
+* **Why Skip Warriors ML in the Parlay:** Although the local model leans **Warriors +2.2** (`57.3%` blend), Golden State carries a heavy injury list (Jimmy Butler III, Kristaps Porziņģis, Moses Moody, and Gary Payton II out; Stephen Curry managing an oblique) on the road in New Orleans—making **Pelicans +3.5** a safer spread angle than anchoring a parlay leg on a shorthanded road favorite.
 
 ---
 
